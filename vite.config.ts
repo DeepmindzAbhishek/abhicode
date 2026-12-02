@@ -38,4 +38,8 @@ function staticPages(): Plugin {
 
 export default defineConfig({
   plugins: [react(), staticPages()],
+  preview: {
+    port: 4173,
+    allowedHosts: ["abhicode.in"],
+  },
 });
