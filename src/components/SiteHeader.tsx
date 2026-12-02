@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type MouseEvent } from "react";
 import { Asterisk, Menu, X } from "lucide-react";
 import { pages } from "../content/site";
 import { studio } from "../content/studio";
@@ -18,6 +18,18 @@ export function SiteHeader({ currentPath }: { currentPath: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
+  function handleNavigation(event: MouseEvent<HTMLAnchorElement>, path: string) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    setMenuOpen(false);
+
+    if (currentPath === path) {
+      event.preventDefault();
+      if (menuOpen) document.getElementById("main-content")?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }
+
   return (
     <header className="site-header" onKeyDown={(event) => {
       if (event.key === "Escape" && menuOpen) {
@@ -36,11 +48,11 @@ export function SiteHeader({ currentPath }: { currentPath: string }) {
           {primaryPages.map(({ path, title }) => (
             <a key={path} href={path}
               aria-current={currentPath === path ? "page" : currentPath.startsWith(path) ? "location" : undefined}
-              onClick={() => setMenuOpen(false)}>{title}</a>
+              onClick={(event) => handleNavigation(event, path)}>{title}</a>
           ))}
           <a className="button button-small" href="/contact/"
             aria-current={currentPath === "/contact/" ? "page" : undefined}
-            onClick={() => setMenuOpen(false)}>Let’s talk</a>
+            onClick={(event) => handleNavigation(event, "/contact/")}>Let’s talk</a>
         </nav>
       </div>
     </header>
