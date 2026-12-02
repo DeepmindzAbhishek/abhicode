@@ -83,9 +83,15 @@ p { color: var(--muted); }
 .tile, .project { display: flex; flex-direction: column; align-items: start; gap: .65rem; padding: clamp(1rem, 2.3vw, 1.6rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: 0 5px 14px #172a2108; }
 .tile-icon { display: grid; place-items: center; width: 2.65rem; height: 2.65rem; border-radius: .6rem; color: var(--accent-strong); background: var(--accent-soft); }
 .tile .tile-icon { margin-bottom: .25rem; }
-.team-lead { margin-bottom: 1rem; background: var(--accent-soft); border-color: var(--tint-border); }
-.team-lead p { max-width: 48rem; }
-.team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.about-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1.5rem, 5vw, 4.5rem); }
+.about-photo img { width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; border-radius: var(--radius); }
+.about-photo figcaption { margin-top: .4rem; color: var(--muted); font-size: .875rem; }
+.team-lead { margin-bottom: 1rem; background: var(--forest); border-color: var(--forest); color: var(--white); }
+.team-lead p { color: var(--on-dark); }
+.team-roles { margin: 0; width: 100%; }
+.team-roles > div { border-top: 1px solid var(--line); margin-top: .65rem; padding-top: .65rem; }
+.team-roles dt { font-weight: 700; }
+.team-roles dd { margin: .15rem 0 0; color: var(--muted); }
 .examples { margin-top: auto; padding-top: .65rem; border-top: 1px solid var(--line); width: 100%; font-size: .95rem; }
 .project { position: relative; }
 .project:focus-within, .project:hover { border-color: #668a72; box-shadow: 0 8px 24px #172a2115; }
@@ -149,7 +155,7 @@ select { appearance: none; padding-right: 2.25rem; background-image: url("data:i
   .menu-toggle { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border: 1px solid var(--line); border-radius: .45rem; background: transparent; color: var(--ink); }
   .site-nav { display: none; position: absolute; left: 1rem; right: 1rem; top: calc(100% + .4rem); background: white; border: 1px solid var(--line); border-radius: .6rem; box-shadow: 0 12px 30px #172a2120; padding: 1rem; }
   .site-nav.is-open { display: flex; align-items: stretch; flex-direction: column; }
-  .hero-layout, .brief-layout, .contact-layout { grid-template-columns: 1fr; }
+  .hero-layout, .brief-layout, .contact-layout, .about-intro { grid-template-columns: 1fr; }
   .hero-layout { padding-block: 3.1rem 2.05rem; }
   .hero-image img { aspect-ratio: 1.65; }
 }

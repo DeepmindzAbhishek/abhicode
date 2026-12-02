@@ -1,32 +1,72 @@
-import { studio } from "./studio";
-
-export const founder = {
-  headcount: 1,
-  title: "Founder, CTO & Developer",
-  description: `Sets the technical direction for ${studio.name}, shapes architecture with the team, and contributes directly to development.`,
+export type TeamMember = {
+  id: string;
+  name?: string;
+  title: string;
+  description: string;
 };
 
-export const teamRoles = [
+export const founder: TeamMember = {
+  id: "founder",
+  title: "Founder, CTO & Developer",
+  description: "Leads technical strategy and architecture, and contributes directly to development.",
+};
+
+export const teamGroups: readonly { title: string; members: readonly TeamMember[] }[] = [
   {
-    headcount: 4,
-    title: "Developers",
-    description: "Build and maintain applications, APIs, and integrations. They bring designs to life and work with QA to resolve issues before release.",
+    title: "Engineering",
+    members: [
+      {
+        id: "ai-specialist",
+        title: "AI Specialist",
+        description: "Builds and evaluates AI features for voice, documents, and workflow automation.",
+      },
+      {
+        id: "fde",
+        title: "Forward Deployed Engineer (FDE)",
+        description: "Works with clients to integrate and deploy software in their operating environment.",
+      },
+      {
+        id: "senior-software-developer",
+        title: "Senior Software Developer",
+        description: "Leads complex implementation work and reviews code for reliability and maintainability.",
+      },
+      {
+        id: "software-developer",
+        title: "Software Developer",
+        description: "Builds application features, APIs, and integrations.",
+      },
+    ],
   },
   {
-    headcount: 2,
-    title: "Design Architects",
-    description: "Turn requirements into user flows, interface designs, and prototypes. They work with developers to keep the experience consistent from design through implementation.",
+    title: "Design",
+    members: [
+      {
+        id: "design-architect-1",
+        title: "Design Architect",
+        description: "Maps user journeys and turns requirements into workflows and prototypes.",
+      },
+      {
+        id: "design-architect-2",
+        title: "Design Architect",
+        description: "Designs interfaces and reusable components that keep the product consistent.",
+      },
+    ],
   },
   {
-    headcount: 1,
-    title: "QA Specialist",
-    description: "Tests important user journeys, integrations, and edge cases. They document issues and verify fixes before release.",
-  },
-  {
-    headcount: 1,
-    title: "Project Manager",
-    description: "Coordinates scope, timelines, and feedback. They help clients see what’s in progress, which decisions are needed, and what comes next.",
+    title: "Quality & Delivery",
+    members: [
+      {
+        id: "qa-specialist",
+        title: "QA Specialist",
+        description: "Tests key workflows, catches issues, and verifies fixes.",
+      },
+      {
+        id: "project-manager",
+        title: "Project Manager",
+        description: "Coordinates scope, timelines, and client feedback.",
+      },
+    ],
   },
 ];
 
-export const teamHeadcount = founder.headcount + teamRoles.reduce((total, role) => total + role.headcount, 0);
+export const teamHeadcount = 1 + teamGroups.reduce((total, group) => total + group.members.length, 0);
