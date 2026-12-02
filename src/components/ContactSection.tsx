@@ -34,7 +34,7 @@ export function ContactSection() {
           </div>
           {reference && <p className="form-note">Related project: {reference}</p>}
           <label>Project details<textarea name="project" rows={4} required maxLength={1500} /></label>
-          <button className="button button-light" type="submit">Open email draft</button>
+          <button className="button" type="submit">Open email draft</button>
           <p className="form-note">Opens a draft in your email app for you to send.</p>
         </form>
       </div>
